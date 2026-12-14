@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Portofolio MBKM • Khimayaul Nurul Saadah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fffaf7;--blush:#fff3f6;--soft:#fce8ee;--pastel:#f7cad8;--accent:#d86c8c;--dark:#9e3f5b;--card:#fff5ef;--txt:#4a353b;--mut:#7d626a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif;scroll-behavior:smooth}
+body{background:linear-gradient(135deg,#fff0f5,var(--cream),#fce8ee);color:var(--txt);padding:24px 18px 90px;display:flex;flex-direction:column;align-items:center;line-height:1.6;overflow-x:hidden}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-25px;background:radial-gradient(circle,#ffd6e5,#f497b6);border-radius:150% 0;opacity:.45;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-5vh) rotate(0)}100%{transform:translateY(105vh) rotate(360deg)}}
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1.5px solid var(--pastel);padding:10px 20px;border-radius:50px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;position:sticky;top:12px;z-index:99;box-shadow:0 6px 20px rgba(216,108,140,.12)}
+nav a{text-decoration:none;color:var(--dark);font-size:13px;font-weight:700;transition:.2s}
+nav a:hover{color:var(--accent)}
+.logos{max-width:960px;width:100%;margin-bottom:22px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px;background:rgba(255,255,255,.88);padding:14px 22px;border-radius:22px;border:1.5px solid var(--soft);z-index:1;box-shadow:0 6px 18px rgba(216,108,140,.06)}
+.logos img{height:58px;max-width:155px;object-fit:contain;transition:.3s}
+.logos img:hover{transform:scale(1.1)}
+.wrap{max-width:1020px;width:100%;display:flex;flex-direction:column;gap:30px;z-index:1}
+.sec{background:#fff;border-radius:26px;padding:34px;border:1.5px solid var(--soft);box-shadow:0 12px 30px rgba(216,108,140,.08);opacity:0;transform:translateY(24px);transition:.7s ease}
+.sec.show{opacity:1;transform:translateY(0)}
+.hero{display:flex;gap:34px;align-items:center;background:linear-gradient(135deg,#fff 55%,var(--blush))}
+.left{display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0}
+.pic{width:185px;height:185px;border-radius:50%;object-fit:cover;border:5px solid var(--pastel);box-shadow:0 8px 24px rgba(216,108,140,.22);background:var(--soft);cursor:pointer;animation:flt 4s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mwidget{display:flex;align-items:center;gap:10px;background:#fff0f5;border:1.5px solid var(--pastel);padding:8px 15px;border-radius:50px;cursor:pointer;transition:.2s}
+.mwidget:hover{transform:scale(1.04)}
+.disc{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}
+.spin{animation:sp 3.5s linear infinite}
+@keyframes sp{100%{transform:rotate(360deg)}}
+h1{font-family:'Playfair Display',serif;font-size:33px;color:var(--dark);margin-bottom:4px}
+.sub{color:var(--accent);font-weight:700;font-size:14.5px;margin-bottom:16px}
+.sbox{background:var(--card);border-left:4px solid var(--accent);padding:18px 22px;border-radius:0 16px 16px 0}
+.tag{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--dark);margin-bottom:8px;font-size:16px}
+.head{text-align:center;margin-bottom:24px}
+.head span{font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.head h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--dark)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.pcard{position:relative;height:275px;border-radius:20px;overflow:hidden;border:1.5px solid var(--pastel);background:var(--soft);cursor:pointer;transition:.3s}
+.pcard:hover,.rbox:hover,.ditem:hover,.step:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(216,108,140,.16)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:.6s}
+.slides img.active{opacity:1}
+.snav{position:absolute;top:12px;left:12px;display:flex;gap:5px;z-index:5}
+.sbtn{width:25px;height:25px;border-radius:50%;border:none;background:rgba(255,255,255,.88);color:var(--dark);font-weight:700;cursor:pointer}
+.pbar{position:absolute;inset:0;background:linear-gradient(to top,rgba(120,41,66,.9),transparent 65%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;z-index:2}
+.pbar h3{color:#fff;font-family:'Playfair Display',serif;font-size:19px;border-left:4px solid var(--pastel);padding-left:10px}
+.pbar span{color:#fce8ee;font-size:11px;margin-top:4px;padding-left:14px}
+.pov{position:absolute;inset:0;background:rgba(180,74,106,.96);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:.3s;z-index:4;overflow-y:auto}
+.pcard:hover .pov,.pcard:focus .pov{opacity:1}
+.pov h4{font-family:'Playfair Display',serif;font-size:16.5px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:5px}
+.pov p{font-size:12.5px;margin-bottom:5px}
+.rbox{background:linear-gradient(135deg,#fff6f8,var(--card));border:1.5px solid var(--pastel);border-radius:20px;padding:22px;transition:.3s}
+.rtag{display:inline-block;background:var(--soft);color:var(--dark);font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;margin-bottom:8px}
+.rbox h3{font-family:'Playfair Display',serif;font-size:18.5px;color:var(--dark);margin-bottom:6px}
+.rbox p{font-size:13.5px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.ditem{border-radius:18px;overflow:hidden;border:1.5px solid var(--soft);background:var(--cream);transition:.3s;cursor:pointer}
+,.dslides img{width:100%;height:170px;object-fit:cover;background:var(--soft)}.dslides{position:relative;height:170px;overflow:hidden}.dslides img{position:absolute;inset:0;opacity:0;transition:.6s}.dslides img.active{opacity:1}
+.dbody{padding:15px}
+.dbody span{font-size:10.5px;font-weight:700;color:var(--accent);text-transform:uppercase}
+.dbody h4{font-size:14.5px;color:var(--dark);margin:3px 0 5px}
+.dbody p{font-size:12.5px;color:var(--mut)}
+.vbox{background:linear-gradient(135deg,#fce8ee,#fff4ed);border:1.5px solid var(--pastel);border-radius:20px;padding:26px;text-align:center}
+.vbox blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:18.5px;color:var(--dark);margin-bottom:12px}
+.vbox p{font-size:14px;max-width:800px;margin:0 auto 10px}
+.step{background:linear-gradient(180deg,#fff,var(--blush));border:1.5px solid var(--pastel);border-top:5px solid var(--accent);border-radius:18px;padding:20px;transition:.3s}
+.step span{display:inline-block;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;padding:3px 11px;border-radius:20px;margin-bottom:8px}
+.step h4{font-size:15.5px;color:var(--dark);margin-bottom:6px}
+.step p{font-size:13px;color:var(--mut)}
+.contact{background:linear-gradient(135deg,#e583a0,var(--dark));color:#fff;border-radius:26px;padding:32px;text-align:center}
+.contact h2{font-family:'Playfair Display',serif;font-size:25px;margin-bottom:6px}
+.clinks{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:18px}
+.cbtn{background:#fff;color:var(--dark);text-decoration:none;padding:11px 22px;border-radius:50px;font-weight:700;font-size:13.5px}
+.fmusic{position:fixed;bottom:18px;right:18px;background:#fff;border:1.5px solid var(--accent);color:var(--dark);padding:9px 16px;border-radius:50px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(216,108,140,.22);z-index:99}
+.modal{display:none;position:fixed;inset:0;background:rgba(74,53,59,.85);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal img{max-width:90%;max-height:85vh;border-radius:18px;border:4px solid #fff}
+@media(max-width:780px){.hero{flex-direction:column;text-align:center}.sbox{text-align:left}}
+.ditem img,.dslides img{width:100%;height:170px;object-fit:cover;background:var(--soft)}.dslides{position:relative;height:170px;overflow:hidden}.dslides img{position:absolute;inset:0;opacity:0;transition:.6s}.dslides img.active{opacity:1}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+<nav>
+  <a href="#profil">Tentang </a><a href="#strengths">Core Strengths</a><a href="#research">Research</a><a href="#kontribusi">Community</a><a href="#visi">Future Educator</a><a href="#roadmap">Roadmap</a><a href="#kontak">Contact</a>
+</nav>
+<div class="logos">
+  <img src="logo1.jpg" alt="Logo 1"><img src="logo2.jpg" alt="Logo 2"><img src="logo4.jpg" alt="Logo 4"><img src="logo5.jpg" alt="Logo 5">
+</div>
+<div class="wrap">
+  <section class="sec hero show" id="profil">
+    <div class="left">
+      <img src="profil.jpg" alt="Khimayaul Nurul Saadah" class="pic" onclick="toggleAudio()">
+      <div class="mwidget" onclick="toggleAudio()">
+        <div class="disc" id="disc">▶</div>
+        <div><strong style="font-size:12px;color:#9e3f5b;display:block">Daylight - Taylor Swift</strong><span id="msub" style="font-size:10.5px;color:#7d626a">Klik untuk memutar</span></div>
+      </div>
+    </div>
+    <div>
+      <h1>Khimayaul Nurul Saadah</h1>
+      <p class="sub">Mahasiswa Pendidikan Fisika FKIP UNS • Tim Riset Biomassa & Pendampingan Tim MST SMA Unggulan RUSHD</p>
+      <div class="sbox">
+        <p class="tag">"Bridging Applied Material Research with Contextual & Inspiring Physics Education"</p>
+        <p style="font-size:14px">Saya adalah mahasiswa Pendidikan Fisika FKIP UNS yang memadukan ketajaman riset sains dengan kehangatan dalam berkomunikasi dan mengabdi. Melalui program MBKM Riset Tim MST di SMA Unggulan RUSHD, saya mengeksplorasi pengolahan limbah makanan (sisa nasi dan kulit jeruk) menjadi briket serta biokar penurun salinitas air berbasis kajian jurnal ilmiah. Di luar laboratorium, saya aktif berbagi ilmu di depan kelas maupun di tengah masyarakat, salah satu nya mendampingi siswa SMA dan membimbing anak-anak SD kelas 1–6.</p>
+      </div>
+    </div>
+  </section>
+<section class="sec" id="strengths">
+    <div class="head"><span>Personal Branding Evidence</span><h2>My Core Strengths</h2></div>
+    <div class="grid3">
+      <div class="pcard" tabindex="0"><div class="slides"><img src="pilar1a.jpg" data-alt="1a.jpg" class="active"><img src="pilar1b.jpg" data-alt="1b.jpg"><img src="pilar1c.jpg" data-alt="1c.jpg"></div><div class="pbar"><h3>Public Speaking & Communication</h3><span>Arahkan kursor untuk detail →</span></div><div class="pov"><h4>Public Speaking & Communication</h4><p><strong>Situasi:</strong> Perlunya penyampaian materi fisika yang jelas di kelas maupun edukasi sampah di hadapan warga.</p><p><strong>Tindakan:</strong> Aktif mengajar siswa Tim MST & anak SD, serta memandu pembuatan kompos bagi masyarakat.</p><p><strong>Dampak:</strong> Pesan edukatif tersampaikan komunikatif, percaya diri, dan mudah dipahami lintas usia.</p></div></div>
+      <div class="pcard" tabindex="0"><div class="slides"><img src="pilar2a.jpg" data-alt="2a.jpg" class="active"><img src="pilar2b.jpg" data-alt="2b.jpg"></div><div class="pbar"><h3>Critical & Analytical Thinking</h3><span>Arahkan kursor untuk detail →</span></div><div class="pov"><h4>Critical & Analytical Thinking</h4><p><strong>Situasi:</strong> Tingginya limbah makanan rumah tangga serta perlunya menguji kelayakan biokar penurun salinitas air.</p><p><strong>Tindakan:</strong> Menganalisis potensi karbon limbah organik dan mengamati parameter uji sederhana biokar pada sampel air.</p><p><strong>Dampak:</strong> Menghasilkan evaluasi berbasis data untuk menyempurnakan fungsi biokar penurun salinitas air.</p></div></div>
+      <div class="pcard" tabindex="0"><div class="slides"><img src="pilar3a.jpg" data-alt="3a.jpg" class="active"><img src="pilar3b.jpg" data-alt="3b.jpg"><img src="pilar3c.jpg" data-alt="3c.jpg"></div><div class="pbar"><h3>Creative Problem Solver</h3><span>Arahkan kursor untuk detail →</span></div><div class="pov"><h4>Creative Problem Solver</h4><p><strong>Situasi:</strong> Kebutuhan solusi pengurangan salinitas air sederhana sekaligus metode belajar fisika yang kontekstual.</p><p><strong>Tindakan:</strong> Mengonversi limbah sisa nasi & kulit jeruk menjadi briket dan biokar penurun salinitas air, serta menyusun langkah kompos dapur.</p><p><strong>Dampak:</strong> Lahirnya produk ramah lingkungan yang solutif dan aplikatif bagi siswa maupun warga.</p></div></div>
+      <div class="pcard" tabindex="0"><div class="slides"><img src="pilar4a.jpg" data-alt="4a.jpg" class="active"><img src="pilar4b.jpg" data-alt="4b.jpg"><img src="pilar4c.jpg" data-alt="4c.jpg"></div><div class="pbar"><h3>Research Oriented</h3><span>Arahkan kursor untuk detail →</span></div><div class="pov"><h4>Research Oriented</h4><p><strong>Situasi:</strong> Perlunya pijakan ilmiah yang kuat sebelum merancang eksperimen material biokar dan briket.</p><p><strong>Tindakan:</strong> Melakukan <em>literature study</em> dengan mencari, membandingkan, dan mereview berbagai jurnal penelitian terkait.</p><p><strong>Dampak:</strong> Setiap langkah eksperimen memiliki landasan teori yang teruji dan sistematis.</p></div></div>
+   <div class="pcard" tabindex="0"><div class="slides"><img src="pilar5a.jpg" data-alt="5a.jpg" class="active"><img src="pilar5b.jpg" data-alt="5b.jpg"></div><div class="pbar"><h3>Adaptive Mentoring & Teaching</h3><span>Arahkan kursor untuk detail →</span></div><div class="pov"><h4>Adaptive Mentoring & Teaching</h4><p><strong>Situasi:</strong> Perbedaan karakter dan tingkat pemahaman audiens mulai dari siswa SMA, anak SD, hingga warga masyarakat.</p><p><strong>Tindakan:</strong> Menyesuaikan pendekatan pendampingan secara fleksibel, mulai dari bimbingan riset Tim MST SMA Unggulan RUSHD, bimbingan belajar interaktif kelas 1–6 SD, hingga pelatihan warga.</p><p><strong>Dampak:</strong> Proses transfer ilmu berlangsung efektif, partisipatif, dan mudah dipahami oleh berbagai kelompok usia.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="research">
+    <div class="head"><span>Applied Science & Literature</span><h2>Research & Scientific Exploration</h2></div>
+    <div class="grid3">
+      <div class="rbox"><span class="rtag">Literature Study</span><h3>Kajian Ilmiah Berbasis Jurnal</h3><p>Menelusuri dan mereview jurnal penelitian mengenai karbon aktif, pirolisis biomassa, dan adsorpsi polutan sebagai landasan eksperimen.</p></div>
+      <div class="rbox"><span class="rtag">Waste-to-Product</span><h3>Konversi Limbah Jadi Briket & penurun salinitas air</h3><p>Mengidentifikasi limbah makanan (sisa nasi & kulit jeruk) lalu mengolahnya menjadi briket serta biokar untuk mengurangi salinitas air.</p></div>
+      <div class="rbox"><span class="rtag">Biochar Testing</span><h3>Pengamatan & Analisis Uji Biokar</h3><p>Menyiapkan sampel air untuk pengujian laboratorium dan menganalisis data efektivitas biokar dalam menurunkan salinitas air.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontribusi">
+    <div class="head"><span>Pengabdian & Dokumentasi</span><h2>Education & Community Contribution</h2></div>
+   <div class="dgrid">
+  <div class="ditem" onclick="zoom(this)"><div class="dslides"><img src="dok1a.jpg" data-alt="dok1.jpg" class="active"><img src="dok1b.jpg"></div><div class="dbody"><span>Asistensi Sekolah</span><h4>Pendampingan Tim MST SMA Unggulan RUSHD</h4><p>Mengajar dan mendampingi siswa dalam riset biomassa serta penyusunan modul fisika kontekstual.</p></div></div>
+  <div class="ditem" onclick="zoom(this)"><div class="dslides"><img src="dok2a.jpg" data-alt="dok2.jpg" class="active"><img src="dok2b.jpg"></div><div class="dbody"><span>Education</span><h4>Bimbingan Belajar (Les) Anak Kelas 1–6 SD</h4><p>Membimbing anak-anak usia sekolah dasar memahami materi pelajaran secara interaktif dan menyenangkan.</p></div></div>
+  <div class="ditem" onclick="zoom(this)"><div class="dslides"><img src="dok3.jpg" data-alt="dok3a.jpg" class="active"></div><div class="dbody"><span>Masyarakat</span><h4>Sosialisasi Pengelolaan Limbah & Sampah</h4><p>Menyelenggarakan edukasi kepada masyarakat mengenai pemilahan dan pengelolaan limbah berkelanjutan.</p></div></div>
+  <div class="ditem" onclick="zoom(this)"><div class="dslides"><img src="dok4a.jpg" data-alt="dok4.jpg" class="active"><img src="dok4b.jpg"><img src="dok4c.jpg"></div><div class="dbody"><span>Ramah Lingkungan</span><h4>Pembinaan Pembuatan Kompos Bahan Dapur</h4><p>Memandu masyarakat langkah demi langkah mengolah sisa bahan dapur menjadi pupuk kompos organik.</p></div></div>
+</div>
+  </section>
+
+  <section class="sec" id="visi">
+    <div class="head"><span>Visi Calon Pendidik</span><h2>Future Physics Educator</h2></div>
+    <div class="vbox">
+      <blockquote>"Fisika bukan sekadar kumpulan rumus di papan tulis, melainkan cara kita membaca alam, merawat bumi, dan menghadirkan solusi bagi sesama."</blockquote>
+      <p><strong>Di masa depan, saya ingin menjadi guru fisika yang</strong> hangat, komunikatif, dan tidak menakutkan bagi siswa, pendidik yang mampu menyederhanakan konsep fisika abstrak menjadi pengalaman belajar yang dekat dengan kehidupan sehari-hari dan kelestarian lingkungan.</p>
+      <p>Saya bercita-cita menghadirkan kelas fisika yang seru dengan eksplorasi nyata sehingga setiap siswa tumbuh dengan nalar kritis, kepedulian lingkungan, serta percaya diri untuk berkarya.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="head"><span>Langkah Pengembangan</span><h2>Teacher Branding Roadmap</h2></div>
+    <div class="grid3">
+      <div class="step"><span>TAHAP 1</span><h4>Publikasi Modul/Artikel</h4><p>Menyempurnakan dokumentasi uji biokar penurun salinitas air serta modul pembelajaran kontekstual berbasis riset biomassa.</p></div>
+      <div class="step"><span>TAHAP 2</span><h4>Inovasi Media & Edukasi Lingkungan</h4><p>Mengembangkan media ajar fisika interaktif yang terintegrasi dengan isu keberlanjutan dan pengelolaan limbah.</p></div>
+      <div class="step"><span>TAHAP 3</span><h4>Pendidik Fisika Inspiratif & Solutif</h4><p>Menjadi guru fisika yang komunikatif dan menumbuhkan budaya riset serta kepedulian lingkungan pada setiap siswa.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontak">
+    <h2>Contact Person</h2>
+    <p style="font-size:14px;opacity:.92">Terhubung untuk diskusi riset pendidikan fisika, inovasi pengelolaan limbah, maupun kolaborasi kegiatan edukasi.</p>
+    <div class="clinks">
+      <a href="https://instagram.com/khimayaulns19" target="_blank" class="cbtn">📸 Instagram: @khimayaulns19</a>
+      <a href="https://www.linkedin.com/search/results/all/?keywords=Khimayaul%20Nurul%20Saadah" target="_blank" class="cbtn">💼 LinkedIn: Khimayaul Nurul Saadah</a>
+      <a href="https://www.kompasiana.com/khimayaulns" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:999px; background:#fce7f3; color:#be185d; font-weight:600; text-decoration:none; border:1px solid #f9a8d4; margin:4px;">✍️ Kompasiana (@khimayaulns)</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal" onclick="this.style.display='none'"><img id="mimg"></div>
+<button class="fmusic" onclick="toggleAudio()" id="fbtn">🎵 Putar: Daylight - Taylor Swift</button>
+<audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+
+<script>
+const au=document.getElementById("bgMusic"),dc=document.getElementById("disc"),ms=document.getElementById("msub"),fb=document.getElementById("fbtn");
+function ui(p){dc.innerText=p?"⏸":"▶";dc.classList.toggle("spin",p);ms.innerText=p?"Sedang diputar...":"Klik untuk memutar";fb.innerText=p?"⏸ Jeda: Daylight - Taylor Swift":"🎵 Putar: Daylight - Taylor Swift"}
+function toggleAudio(){if(au.paused){au.play().then(()=>ui(true)).catch(()=>{alert("File musik.mp3 belum ada di folder web pink!");ui(false)})}else{au.pause();ui(false)}}
+function zoom(el){const m=document.getElementById("modal");document.getElementById("mimg").src=el.querySelector("img").src;m.style.display="flex"}
+document.querySelectorAll(".pcard").forEach(c=>{const s=c.querySelector(".slides"),im=Array.from(s.querySelectorAll("img"));let i=0;const n=document.createElement("div");n.className="snav";n.innerHTML='<button class="sbtn prev">‹</button><button class="sbtn next">›</button>';c.appendChild(n);const go=k=>{const a=s.querySelectorAll("img");if(a.length<=1)return;a[i].classList.remove("active");i=(k+a.length)%a.length;a[i].classList.add("active")};im.forEach(g=>g.addEventListener("error",()=>{if(g.dataset.alt&&!g.dataset.tried){g.dataset.tried="1";g.src=g.dataset.alt;return}const ac=g.classList.contains("active");g.remove();const a=s.querySelectorAll("img");if(ac&&a[0])a[0].classList.add("active");if(a.length<=1)n.style.display="none";i=0}));n.querySelector(".prev").onclick=e=>{e.stopPropagation();go(i-1)};n.querySelector(".next").onclick=e=>{e.stopPropagation();go(i+1)};setInterval(()=>go(i+1),3e3)});
+document.querySelectorAll(".dslides").forEach(s=>{const im=Array.from(s.querySelectorAll("img"));let i=0;im.forEach(g=>g.addEventListener("error",()=>{const ac=g.classList.contains("active");g.remove();const a=s.querySelectorAll("img");if(ac&&a[0])a[0].classList.add("active");i=0}));setInterval(()=>{const a=s.querySelectorAll("img");if(a.length<=1)return;a[i].classList.remove("active");i=(i+1)%a.length;a[i].classList.add("active")},3e3)});
+const pc=document.getElementById("petals");for(let j=0;j<16;j++){const p=document.createElement("div");p.className="petal";const z=Math.random()*9+8;p.style.width=z+"px";p.style.height=z+"px";p.style.left=Math.random()*100+"vw";p.style.animationDuration=(Math.random()*6+7)+"s";p.style.animationDelay=(Math.random()*5)+"s";pc.appendChild(p)}
+const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:.1});document.querySelectorAll(".sec").forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
